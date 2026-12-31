@@ -1,6 +1,8 @@
 {
   "name": "lab",
   "compatibility_date": "2026-10-01",
+  // Required by `wrangler preview`, which Cloudflare runs for branches and pull requests. Empty is enough.
+  "previews": {},
   // Static prerendered site (react-router ssr: false); no Worker script, just assets.
   "assets": {
     "directory": "./build/client",
