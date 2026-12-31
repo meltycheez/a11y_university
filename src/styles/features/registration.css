@@ -8,6 +8,7 @@
 .a11y-fix-manual .rg-layout { min-width: 0; }
 @media (max-width: 60rem) { .a11y-fix-manual .rg-layout { grid-template-columns: minmax(0, 1fr); } }
 .rg-main { background: #fff; border: 1px solid #d3d9e0; border-radius: 4px; padding: var(--space-2) var(--space-4) var(--space-4); min-width: 0; }
+.rg-main .table-wrap { position: relative; } /* keeps the tables' visually hidden text inside their own scroll area */
 .rg-main .tab-panel { padding-block: var(--space-3); }
 .site--portal .rg-main .tab.is-active { color: #0b5cad; border-bottom-color: #0b5cad; }
 .rg-main h2 { margin: var(--space-3) 0 var(--space-2); }
@@ -47,6 +48,8 @@
 
 /* Cart */
 .rg-cart { position: sticky; top: var(--space-3); }
+/* Stacked (zoomed in or on a phone), a pinned cart would slide over the tabs below it and cover them. */
+@media (max-width: 60rem) { .a11y-fix-manual .rg-cart { position: static; } }
 .site--portal .rg-cart-heading { margin: 0 0 var(--space-3); font-size: 1.15rem; }
 .rg-cart-heading:focus { outline: none; }
 .rg-cart-heading:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }

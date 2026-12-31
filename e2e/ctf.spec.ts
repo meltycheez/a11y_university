@@ -234,6 +234,23 @@ test("Class Registration: a cart that doesn't count says so right under the cart
   await expect(note).toBeInViewport();
 });
 
+test("Class Registration, fixed: both tabs are in view and usable at 400% zoom", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 256 }); // a 1280 x 1024 window at 400%
+  await page.goto("/portal/registration");
+  const sideways = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(await sideways(), "defective: portal-reg-layout-reflow-001 still scrolls sideways").toBeGreaterThan(0);
+  await bar(page).getByText("Fix switches and highlights").click();
+  await bar(page).getByRole("button", { name: "Fix All" }).click();
+  for (const name of ["Current Schedule", "Find Classes"]) {
+    const tab = page.getByRole("tab", { name });
+    await tab.click(); // fails if anything covers it, as the pinned cart did
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(tab).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("tabpanel", { name })).toBeVisible();
+    expect(await sideways(), `${name}: no sideways scrolling`).toBe(0);
+  }
+});
+
 test("Campus Map: the side panel follows the head pointer design, with 44px targets (plan 14 §5f)", async ({ page }) => {
   await page.goto("/campus-map");
   await bar(page).getByRole("button", { name: "Start Challenge", exact: true }).click();
