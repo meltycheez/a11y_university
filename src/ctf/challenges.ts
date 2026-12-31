@@ -2,6 +2,10 @@
 // store and the leaderboard all read from here.
 export type ChallengeId = "reqinfo-sr" | "registration-voice" | "map-eyes" | "apply-sr";
 
+/** Why the challenges exist (plan 15): on /ctf and in every challenge bar. Approved copy, so keep it word for word. */
+export const WHY_TITLE = "Why we made these challenges";
+export const WHY_TEXT = "These challenges help people who are new to assistive technology learn how it works and how HTML affects it. They are not meant to simulate having a disability. People who use assistive technology know their tools well, so their experience is very different from trying one for the first time.";
+
 export interface Challenge {
   id: ChallengeId;
   path: string;

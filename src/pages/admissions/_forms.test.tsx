@@ -168,6 +168,25 @@ it("apply, fixed: the error summary says what its links do, and the referral fie
   fireEvent.click(screen.getByText("Back")); // the store keeps the step for the next test
 });
 
+it("apply, fixed: the note says required items are marked, and every required item is", () => {
+  act(() => a11yStore.fixAll());
+  renderAt("/admissions/apply", ApplyPage);
+  // Whatever an empty step complains about is required, so its label or legend must say so.
+  const allMarked = (step: number) => {
+    expect(screen.getByText("Required items are marked as required.")).toBeTruthy();
+    for (const { field } of validateStep(step, {})) {
+      const item = document.getElementById(field)!.closest(".apply-date, .apply-radios, .apply-dropdown, .apply-check, .field")!;
+      expect(item.querySelector("legend, label, .field-label")?.textContent ?? item.textContent, field).toContain("(required)");
+    }
+  };
+  allMarked(0);
+  fillStep1();
+  fireEvent.click(document.querySelector('.apply-nav button[type="submit"]')!);
+  allMarked(1);
+  expect((document.getElementById("certify") as HTMLInputElement).required).toBe(true);
+  fireEvent.click(screen.getByText("Back")); // the store keeps the step for the next test
+});
+
 it("apply: on step 2 an invalid major moves focus to the (mouse-only) major menu", () => {
   vi.useFakeTimers();
   renderAt("/admissions/apply", ApplyPage);
@@ -270,6 +289,11 @@ it("apply: Tab is scrambled between step 1 fields only, until fixed", () => {
   act(() => a11yStore.set({ fixManual: true }));
   expect(tab("last")).toBe("last"); // natural order: the browser moves focus (jsdom doesn't)
 });
+it("request info: the \"Your privacy\" title is an h2", () => {
+  renderAt("/admissions/request-info", RequestInfoPage);
+  expect(screen.getByRole("heading", { name: "Your privacy", level: 2 })).toBeTruthy();
+});
+
 it("request info CTF (booth screen reader): Tab jumps around, wrong answers get a note, the right ones reveal the flag", async () => {
   localStorage.clear();
   renderAt("/admissions/request-info", RequestInfoPage);

@@ -4,8 +4,9 @@
 import { useEffect, useState } from "react";
 import { Link, type MetaFunction } from "react-router";
 import { scenarios } from "~/a11y/registry";
-import { allChallenges, challenges, type ChallengeId } from "~/ctf/challenges";
+import { allChallenges, challenges, WHY_TEXT, WHY_TITLE, type ChallengeId } from "~/ctf/challenges";
 import { arrow, AT_ICONS } from "~/ctf/icons";
+import { PopeTechCta } from "~/ctf/PopeTechCta";
 import * as board from "~/ctf/leaderboard";
 
 export const meta: MetaFunction = () => [{ title: "Take the Challenge · Pope Tech" }];
@@ -59,6 +60,11 @@ export default function CtfPage() {
         </div>
       </section>
 
+      <section className="cp-why" aria-labelledby="cp-why-title">
+        <h2 id="cp-why-title" className="cp-h2">{WHY_TITLE}</h2>
+        <p>{WHY_TEXT}</p>
+      </section>
+
       <section id="cp-challenges" className="cp-challenges" aria-labelledby="cp-challenges-title">
         <h2 id="cp-challenges-title" className="cp-h2">Choose your challenge</h2>
         <ul className="cp-cards">
@@ -110,6 +116,8 @@ export default function CtfPage() {
         ) : <p className="cp-board-empty">The board is empty. Your name could be first.</p>}
         <Link className="start-cta" to="/leaderboard">Full leaderboard {arrow}</Link>
       </section>
+
+      <PopeTechCta />
 
       <p className="lb-back"><Link to="/start">Back to the demo home</Link></p>
     </main>

@@ -14,6 +14,10 @@
 .cp-hero-art .lb-icon:nth-child(1) { transform: rotate(-8deg) translateY(10px); }
 .cp-hero-art .lb-icon:nth-child(3) { transform: rotate(8deg) translateY(10px); }
 
+/* ---------- Why we made these challenges ---------- */
+.cp-why { max-width: 46rem; }
+.cp-why p { margin: 0; font-size: 1.15rem; line-height: 1.6; color: var(--pt-ink); }
+
 /* ---------- Challenge cards ---------- */
 .cp-challenges { scroll-margin-top: 2rem; }
 .cp-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); }
@@ -53,6 +57,8 @@
   .cp-card--advanced .cp-face { grid-row: 1 / span 2; grid-column: 2; margin-top: 0; }
   .cp-card--advanced .start-cta { justify-self: start; }
 }
+
+.cp .ptc { border-radius: 28px; }
 
 /* ---------- How it works ---------- */
 .cp-how ol { list-style: none; counter-reset: cp; margin: 0; padding: 0; display: grid; gap: 1rem; }

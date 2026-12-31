@@ -3,6 +3,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Img } from "~/components/Img";
 import { ChallengeBanner } from "~/ctf/ChallengeBanner";
+import { allChallenges, WHY_TEXT } from "~/ctf/challenges";
 import { LeaderboardButton } from "~/ctf/ChallengesPanel";
 import * as board from "~/ctf/leaderboard";
 import { ctfStore } from "~/ctf/store";
@@ -201,6 +202,29 @@ describe("PopeTechWidget challenges", () => {
     expect(bar.getByRole("button", { name: "Start the Challenge" })).toBeTruthy();
     expect(confirmSpy).not.toHaveBeenCalled();
     vi.restoreAllMocks();
+  });
+
+  it("every challenge bar opens with why the challenges exist and a link to /ctf (plan 15)", () => {
+    for (const c of allChallenges) {
+      at(c.path, <ChallengeBanner id={c.id} />);
+      const bar = within(screen.getByRole("region", { name: `Pope Tech Challenge: ${c.title}` }));
+      expect(bar.getByRole("heading", { name: "Why we made these challenges", level: 3 })).toBeTruthy();
+      expect(bar.getByText(WHY_TEXT)).toBeTruthy();
+      expect(bar.getByRole("link", { name: "Learn more about Pope Tech Challenges" }).getAttribute("href")).toBe("/ctf");
+      cleanup();
+    }
+  });
+
+  it("finishing any challenge, scored or comparison, shows the Pope Tech call to action in the results", () => {
+    for (const c of allChallenges) for (const compare of [false, true]) {
+      ctfStore.set((s) => ({ ...s, result: { id: c.id, handle: "ada", flag: "RSU{x}", score: 500, breakdown: [], mouse: 0, trackMouse: false, attemptsLeft: 1, compare } }));
+      at(c.path, <ChallengeBanner id={c.id} />);
+      const bar = within(screen.getByRole("region", { name: `Pope Tech Challenge: ${c.title}` }));
+      expect(bar.getByRole("link", { name: /^Scan your website for free/ }).getAttribute("href")).toBe("https://www.pope.tech/websites/free");
+      expect(bar.getByRole("link", { name: /^Schedule a demo/ }).getAttribute("href")).toBe("https://www.pope.tech/demo");
+      cleanup();
+    }
+    ctfStore.set((s) => ({ ...s, result: null }));
   });
 
   it("the challenge bar shows allowed, not allowed and costs-points chips, with details on expand", () => {

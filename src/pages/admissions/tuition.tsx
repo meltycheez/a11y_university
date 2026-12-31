@@ -44,7 +44,7 @@ export default function Tuition() {
 
         <section className="stack" aria-labelledby="pay-heading">
           <h2 id="pay-heading">{payment.heading}</h2>
-          <Callout title="RSU Payment Plan">
+          <Callout title="RSU Payment Plan" titleAs="h3">
             <p>{payment.paragraphs![0]}</p>
           </Callout>
           <div data-a11y-scenario="adm-tuition-duplicate-link-001"><LinkList links={docs} /></div>

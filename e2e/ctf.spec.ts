@@ -74,6 +74,8 @@ test("apply CTF: completed with the keyboard and screen-reader-style activation,
   // Finishing completes the run: the bar shows the results and takes focus.
   await expect(bar(page).getByRole("heading", { name: "Challenge complete" })).toBeFocused();
   await expect(bar(page).locator(".ctf-bigscore")).toContainText("points");
+  await expect(bar(page).getByRole("heading", { name: "Manual and automated testing work best together", level: 3 })).toBeVisible();
+  expect(await widgetViolations(page, ".ctf-results"), "results").toEqual([]);
 
   // The comparison run: every fix on, the application starts over, focus goes to the challenge bar.
   await page.getByRole("button", { name: "Try again with all issues fixed" }).click();
@@ -167,6 +169,36 @@ test("the widget, the challenge bar and their modals have no axe violations", as
   await expect(bar(page).getByText("Score: 450 points")).toBeVisible();
 });
 
+test("/ctf says why the challenges exist, before the challenge list (plan 15)", async ({ page }) => {
+  await page.goto("/ctf");
+  const why = page.getByRole("region", { name: "Why we made these challenges" });
+  await expect(why.getByRole("heading", { level: 2 })).toBeVisible();
+  // The approved copy, word for word.
+  await expect(why.getByRole("paragraph")).toHaveText("These challenges help people who are new to assistive technology learn how it works and how HTML affects it. They are not meant to simulate having a disability. People who use assistive technology know their tools well, so their experience is very different from trying one for the first time.");
+  await expect(page.locator(".cp-why + #cp-challenges")).toBeVisible();
+  expect(await widgetViolations(page, ".cp-why")).toEqual([]);
+});
+
+test("the Pope Tech call to action ends all five challenge pages, outside the university's content", async ({ page }) => {
+  for (const path of ["/ctf", "/admissions/request-info", "/admissions/apply", "/portal/registration", "/campus-map"]) {
+    await page.goto(path);
+    const cta = page.getByRole("region", { name: "Manual and automated testing work best together" });
+    await expect(cta.getByRole("heading", { level: 2 }), path).toBeVisible();
+    await expect(cta.getByText("Pope Tech brings both into one platform. Scan your website for accessibility issues, follow guided manual tests, and track your progress as you go."), path).toBeVisible();
+    const scan = cta.getByRole("link", { name: "Scan your website for free (opens in a new tab)", exact: true });
+    const demo = cta.getByRole("link", { name: "Schedule a demo (opens in a new tab)", exact: true });
+    await expect(scan).toHaveAttribute("href", "https://www.pope.tech/websites/free");
+    await expect(demo).toHaveAttribute("href", "https://www.pope.tech/demo");
+    if (path !== "/ctf") await expect(page.locator(".site .ptc"), `${path}: not inside the university's layout`).toHaveCount(0);
+    // Keyboard: Tab goes from one link to the next, with a visible focus ring.
+    await scan.focus();
+    await page.keyboard.press("Tab");
+    await expect(demo).toBeFocused();
+    expect(await demo.evaluate((el) => getComputedStyle(el).outlineStyle), path).toBe("solid");
+    expect(await widgetViolations(page, ".ptc"), path).toEqual([]);
+  }
+});
+
 // WAVE also reports hidden markup (closed <dialog>s included), which axe skips: with every fix on, the
 // widget, the challenge bar and their modals must not leave a single unnamed button anywhere in the DOM.
 test("with Fix All on, no button anywhere in the DOM is unnamed (what WAVE checks)", async ({ page }) => {
@@ -200,6 +232,23 @@ test("Class Registration: a cart that doesn't count says so right under the cart
   await expect(note).toHaveText(/^Nothing was registered\. Add ENGL 111-01 to your cart first/);
   await expect(note).toBeFocused();
   await expect(note).toBeInViewport();
+});
+
+test("Class Registration, fixed: both tabs are in view and usable at 400% zoom", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 256 }); // a 1280 x 1024 window at 400%
+  await page.goto("/portal/registration");
+  const sideways = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(await sideways(), "defective: portal-reg-layout-reflow-001 still scrolls sideways").toBeGreaterThan(0);
+  await bar(page).getByText("Fix switches and highlights").click();
+  await bar(page).getByRole("button", { name: "Fix All" }).click();
+  for (const name of ["Current Schedule", "Find Classes"]) {
+    const tab = page.getByRole("tab", { name });
+    await tab.click(); // fails if anything covers it, as the pinned cart did
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(tab).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("tabpanel", { name })).toBeVisible();
+    expect(await sideways(), `${name}: no sideways scrolling`).toBe(0);
+  }
 });
 
 test("Campus Map: the side panel follows the head pointer design, with 44px targets (plan 14 §5f)", async ({ page }) => {
