@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import { a11yStore } from "~/a11y/state";
 import { Accordion } from "./Accordion";
+import { Callout } from "./Callout";
 import { Modal } from "./Modal";
 import { Tabs } from "./Tabs";
 import { DatePicker, Dropdown, Toast } from "./widgets";
@@ -15,6 +16,12 @@ Object.assign(HTMLDialogElement.prototype, {
 afterEach(() => { cleanup(); act(() => a11yStore.resetAll()); });
 // Seed ids stand in for real ones: home-hero-img-alt-001 is an error scenario, so Fix Errors fixes all of these.
 const S = "home-hero-img-alt-001";
+
+it("a callout title is a real heading: h2, or h3 inside another section", () => {
+  const { getByRole } = render(<><Callout title="Your privacy">a</Callout><Callout title="Saturday tours" titleAs="h3">b</Callout></>);
+  expect(getByRole("heading", { name: "Your privacy", level: 2 })).toBeTruthy();
+  expect(getByRole("heading", { name: "Saturday tours", level: 3 })).toBeTruthy();
+});
 
 it("widget defect variants render broken markup until fixed", () => {
   const noop = () => {};

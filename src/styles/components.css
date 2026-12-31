@@ -50,6 +50,9 @@
 .callout--warning { border-left-color: var(--brand-gold); }
 .callout--success { border-left-color: var(--brand-fern); }
 .callout-title { font-weight: 700; margin-bottom: var(--space-1); }
+/* Titles are headings but look like bold text, whatever the section's own heading styles are. The class is doubled
+   to outrank `.site--intranet .page-main h2`. */
+.callout > :is(h2, h3).callout-title.callout-title { margin: 0 0 var(--space-1); padding: 0; border: 0; font: inherit; font-weight: 700; color: inherit; letter-spacing: inherit; text-transform: inherit; }
 .callout-body > :last-child { margin-bottom: 0; }
 
 /* Accordion */

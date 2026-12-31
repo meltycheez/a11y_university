@@ -31,7 +31,7 @@ export default function Housing() {
       </section>
       <section className="stack" aria-labelledby="apply-heading" data-a11y-scenario="stu-housing-pdf-doc-001">
         <h2 id="apply-heading">{apply.heading}</h2>
-        <Callout title="First-year housing guarantee" tone="success">
+        <Callout title="First-year housing guarantee" titleAs="h3" tone="success">
           <p>{apply.paragraphs![0]}</p>
         </Callout>
         <LinkList links={apply.links!} fixes={pdfFixes(apply.links!, "stu-housing-pdf-doc-001")} />

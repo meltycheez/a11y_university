@@ -59,7 +59,7 @@ export default function Visit() {
           <h2 id="schedule-heading">{schedule.heading}</h2>
           <Table table={schedule.table!} caption="Weekly campus tour schedule" captionScenario="adm-visit-schedule-caption-001" />
           <div className="adm-saturday" data-a11y-scenario="adm-visit-saturday-contrast-001">
-            <Callout title="Saturday tours">
+            <Callout title="Saturday tours" titleAs="h3">
               <p>Saturday tours run at 11:00 a.m. on select Saturdays, September through April. Dates fill quickly in the spring.</p>
             </Callout>
           </div>

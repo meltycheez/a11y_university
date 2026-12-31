@@ -270,6 +270,11 @@ it("apply: Tab is scrambled between step 1 fields only, until fixed", () => {
   act(() => a11yStore.set({ fixManual: true }));
   expect(tab("last")).toBe("last"); // natural order: the browser moves focus (jsdom doesn't)
 });
+it("request info: the \"Your privacy\" title is an h2", () => {
+  renderAt("/admissions/request-info", RequestInfoPage);
+  expect(screen.getByRole("heading", { name: "Your privacy", level: 2 })).toBeTruthy();
+});
+
 it("request info CTF (booth screen reader): Tab jumps around, wrong answers get a note, the right ones reveal the flag", async () => {
   localStorage.clear();
   renderAt("/admissions/request-info", RequestInfoPage);
