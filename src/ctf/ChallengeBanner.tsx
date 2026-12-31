@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import { FixControls } from "~/a11y/PopeTechWidget";
 import { Modal } from "~/components/Modal";
-import { challengeById, type Challenge, type ChallengeId, type SetupSection } from "./challenges";
+import { challengeById, WHY_TEXT, WHY_TITLE, type Challenge, type ChallengeId, type SetupSection } from "./challenges";
 import { LeaderboardButton, Scoring } from "./ChallengesPanel";
 import { useConfirm } from "./ConfirmDialog";
 import * as board from "./leaderboard";
@@ -79,10 +79,9 @@ export function ChallengeBanner({ id, onReset }: { id: ChallengeId; onReset?: ()
     content = <>{!result.compare && advanced}<Finished challenge={c} onPlayAgain={playAgain} onTryFixed={tryFixed} onSource={() => setSourceOpen(true)} />{exploreFixes}</>;
   } else if (stage === "closed") {
     content = <>
-      <p className="ctf-context">
-        Pope Tech created these challenges so anyone can experience a website using different assistive technologies.{" "}
-        <Link to="/ctf">Learn more about Pope Tech Challenges</Link>.
-      </p>
+      <h3 className="ctf-h">{WHY_TITLE}</h3>
+      <p className="ctf-context">{WHY_TEXT}</p>
+      <p className="ctf-context"><Link to="/ctf">Learn more about Pope Tech Challenges</Link></p>
       {advanced}
       <div className="ctf-actions">
         <button type="button" className="ctf-btn ctf-btn--icon" onClick={() => setStage("name")}>

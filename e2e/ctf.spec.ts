@@ -167,6 +167,16 @@ test("the widget, the challenge bar and their modals have no axe violations", as
   await expect(bar(page).getByText("Score: 450 points")).toBeVisible();
 });
 
+test("/ctf says why the challenges exist, before the challenge list (plan 15)", async ({ page }) => {
+  await page.goto("/ctf");
+  const why = page.getByRole("region", { name: "Why we made these challenges" });
+  await expect(why.getByRole("heading", { level: 2 })).toBeVisible();
+  // The approved copy, word for word.
+  await expect(why.getByRole("paragraph")).toHaveText("These challenges help people who are new to assistive technology learn how it works and how HTML affects it. They are not meant to simulate having a disability. People who use assistive technology know their tools well, so their experience is very different from trying one for the first time.");
+  await expect(page.locator(".cp-why + #cp-challenges")).toBeVisible();
+  expect(await widgetViolations(page, ".cp-why")).toEqual([]);
+});
+
 // WAVE also reports hidden markup (closed <dialog>s included), which axe skips: with every fix on, the
 // widget, the challenge bar and their modals must not leave a single unnamed button anywhere in the DOM.
 test("with Fix All on, no button anywhere in the DOM is unnamed (what WAVE checks)", async ({ page }) => {

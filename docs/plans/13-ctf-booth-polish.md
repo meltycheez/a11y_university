@@ -50,7 +50,7 @@ Plan:
 The changes for each view, in the order a player sees them.
 
 ### 4a. Start view (before Start Challenge)
-- Add one line under the heading: "Pope Tech created these challenges so anyone can experience a website using different assistive technologies. **Learn more about Pope Tech Challenges**" (links to `/ctf`).
+- Add one line under the heading: "Pope Tech created these challenges so anyone can experience a website using different assistive technologies. **Learn more about Pope Tech Challenges**" (links to `/ctf`). *(Replaced by the disclaimer in [plan 15](15-challenge-disclaimer.md).)*
 - Keep **Start Challenge** and **View leaderboard** side by side.
 
 ### 4b. Name step

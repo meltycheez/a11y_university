@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { Link, type MetaFunction } from "react-router";
 import { scenarios } from "~/a11y/registry";
-import { allChallenges, challenges, type ChallengeId } from "~/ctf/challenges";
+import { allChallenges, challenges, WHY_TEXT, WHY_TITLE, type ChallengeId } from "~/ctf/challenges";
 import { arrow, AT_ICONS } from "~/ctf/icons";
 import * as board from "~/ctf/leaderboard";
 
@@ -57,6 +57,11 @@ export default function CtfPage() {
         <div className="cp-hero-art" aria-hidden="true">
           {challenges.map((c) => <span key={c.id} className={`lb-icon lb-icon--${c.id}`}>{AT_ICONS[c.id]}</span>)}
         </div>
+      </section>
+
+      <section className="cp-why" aria-labelledby="cp-why-title">
+        <h2 id="cp-why-title" className="cp-h2">{WHY_TITLE}</h2>
+        <p>{WHY_TEXT}</p>
       </section>
 
       <section id="cp-challenges" className="cp-challenges" aria-labelledby="cp-challenges-title">
