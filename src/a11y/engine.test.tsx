@@ -215,6 +215,18 @@ describe("PopeTechWidget challenges", () => {
     }
   });
 
+  it("finishing any challenge, scored or comparison, shows the Pope Tech call to action in the results", () => {
+    for (const c of allChallenges) for (const compare of [false, true]) {
+      ctfStore.set((s) => ({ ...s, result: { id: c.id, handle: "ada", flag: "RSU{x}", score: 500, breakdown: [], mouse: 0, trackMouse: false, attemptsLeft: 1, compare } }));
+      at(c.path, <ChallengeBanner id={c.id} />);
+      const bar = within(screen.getByRole("region", { name: `Pope Tech Challenge: ${c.title}` }));
+      expect(bar.getByRole("link", { name: /^Scan your website for free/ }).getAttribute("href")).toBe("https://www.pope.tech/websites/free");
+      expect(bar.getByRole("link", { name: /^Schedule a demo/ }).getAttribute("href")).toBe("https://www.pope.tech/demo");
+      cleanup();
+    }
+    ctfStore.set((s) => ({ ...s, result: null }));
+  });
+
   it("the challenge bar shows allowed, not allowed and costs-points chips, with details on expand", () => {
     at("/campus-map", <ChallengeBanner id="map-eyes" />);
     const bar = within(screen.getByRole("region", { name: "Pope Tech Challenge: Campus Map" }));

@@ -58,6 +58,8 @@
   .cp-card--advanced .start-cta { justify-self: start; }
 }
 
+.cp .ptc { border-radius: 28px; }
+
 /* ---------- How it works ---------- */
 .cp-how ol { list-style: none; counter-reset: cp; margin: 0; padding: 0; display: grid; gap: 1rem; }
 @media (min-width: 50rem) { .cp-how ol { grid-template-columns: repeat(3, 1fr); } }

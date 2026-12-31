@@ -4,6 +4,7 @@ import { PageHighlights, PopeTechWidget } from "./a11y/PopeTechWidget";
 import { HtmlLang } from "./a11y/DocumentScenarios";
 import { useHighlight } from "./a11y/useHighlight";
 import { allChallenges } from "./ctf/challenges";
+import { PopeTechCta } from "./ctf/PopeTechCta";
 import { usePathname } from "./routes/usePathname";
 
 import "@fontsource-variable/source-sans-3";
@@ -40,6 +41,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body>
         {!lab && <HtmlLang />}
         {children}
+        {/* After the university's own footer, so it never reads as the university's content. */}
+        {CHALLENGE_PAGES.includes(path) && <PopeTechCta />}
         {!standalone && !CHALLENGE_PAGES.includes(path) && <PopeTechWidget />}
         {!standalone && <PageHighlights />}
         <ScrollRestoration />

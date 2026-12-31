@@ -11,6 +11,7 @@ import { challengeById, WHY_TEXT, WHY_TITLE, type Challenge, type ChallengeId, t
 import { LeaderboardButton, Scoring } from "./ChallengesPanel";
 import { useConfirm } from "./ConfirmDialog";
 import * as board from "./leaderboard";
+import { PopeTechCta } from "./PopeTechCta";
 import {
   checkStart, ctfStore, dismissResult, endRun, FIX_PENALTY, HIGHLIGHT_PENALTY, HINT_COSTS, hintCost, liveScore, REVEAL_PENALTY,
   retryWithFixes, revealPage, startRun, takeHint, type StartError,
@@ -431,6 +432,7 @@ function Finished({ challenge: c, onPlayAgain, onTryFixed, onSource }: {
         {again}
         <LeaderboardButton challenge={c.id} />
       </div>
+      <PopeTechCta inResults />
     </div>
   );
   return (
@@ -461,6 +463,7 @@ function Finished({ challenge: c, onPlayAgain, onTryFixed, onSource }: {
         <LeaderboardButton challenge={c.id} />
       </div>
       {keepGoing}
+      <PopeTechCta inResults />
     </div>
   );
 }

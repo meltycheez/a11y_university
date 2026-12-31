@@ -6,6 +6,7 @@ import { Link, type MetaFunction } from "react-router";
 import { scenarios } from "~/a11y/registry";
 import { allChallenges, challenges, WHY_TEXT, WHY_TITLE, type ChallengeId } from "~/ctf/challenges";
 import { arrow, AT_ICONS } from "~/ctf/icons";
+import { PopeTechCta } from "~/ctf/PopeTechCta";
 import * as board from "~/ctf/leaderboard";
 
 export const meta: MetaFunction = () => [{ title: "Take the Challenge · Pope Tech" }];
@@ -115,6 +116,8 @@ export default function CtfPage() {
         ) : <p className="cp-board-empty">The board is empty. Your name could be first.</p>}
         <Link className="start-cta" to="/leaderboard">Full leaderboard {arrow}</Link>
       </section>
+
+      <PopeTechCta />
 
       <p className="lb-back"><Link to="/start">Back to the demo home</Link></p>
     </main>

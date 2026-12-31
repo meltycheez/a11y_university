@@ -368,6 +368,28 @@ dialog.modal[open]:not(:modal) { position: fixed; inset: 0; margin: auto; height
 .ctf-link-btn { padding: 0; margin-left: 0.4rem; border: 0; background: none; font: inherit; color: #0b4f9c; text-decoration: underline; cursor: pointer; }
 .ctf-link-btn:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
 
+/* ---------- Pope Tech call to action (ctf/PopeTechCta.tsx) ---------- */
+/* Navy and system type, like the challenge bar, so it's clearly not the university's. */
+.ptc { background: #123342; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ptc-inner { max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+.ptc .ptc-inner p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+.ptc .ptc-brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+/* The symbol is cut out of the mark, so white behind it is what makes it show on navy. */
+.ptc .ptc-brand img { box-sizing: content-box; border: 2px solid #fff; border-radius: 50%; background: #fff; }
+.ptc .ptc-title { margin: 0.75rem 0 0.5rem; font: 800 clamp(1.4rem, 3vw, 1.9rem)/1.25 system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
+.ptc .ptc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.ptc .ptc-actions a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 2px solid #fff; border-radius: 6px; font-weight: 700; line-height: 1.2; text-decoration: none; }
+.ptc .ptc-actions a svg { flex: none; }
+.ptc .ptc-actions .ptc-main { background: #fff; color: #123342; }
+.ptc .ptc-actions .ptc-second { background: #123342; color: #fff; }
+.ptc .ptc-actions a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.ptc .ptc-actions a:focus-visible { outline: 3px solid #ffd54a; outline-offset: 3px; }
+.ctf-results .ptc { margin-bottom: 0.9rem; border-radius: 8px; }
+.ctf-results .ptc-inner { padding: 1.25rem 1.4rem; }
+.ctf-results .ptc .ptc-title { font-size: 1.25rem; }
+/* Class Registration's side panel sits over the left edge during a run (.ctf-dock--rail): keep clear of it. */
+@media (min-width: 50.01rem) { body:has(> .ctf-dock--rail:not(.ctf-dock--closed)) > .ptc { padding-left: 14rem; } }
+
 /* ---------- Error summary (components/ErrorSummary.tsx, plan 14 §6) ---------- */
 .error-summary { margin: 0 0 var(--space-3, 1rem); padding: 1rem 1.25rem; border: 3px solid #b42318; border-radius: 6px; background: #fff; color: #1a1a1a; }
 .error-summary:focus { outline: 3px solid #1a5fb4; outline-offset: 3px; }

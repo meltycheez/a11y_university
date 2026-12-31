@@ -74,6 +74,8 @@ test("apply CTF: completed with the keyboard and screen-reader-style activation,
   // Finishing completes the run: the bar shows the results and takes focus.
   await expect(bar(page).getByRole("heading", { name: "Challenge complete" })).toBeFocused();
   await expect(bar(page).locator(".ctf-bigscore")).toContainText("points");
+  await expect(bar(page).getByRole("heading", { name: "Manual and automated testing work best together", level: 3 })).toBeVisible();
+  expect(await widgetViolations(page, ".ctf-results"), "results").toEqual([]);
 
   // The comparison run: every fix on, the application starts over, focus goes to the challenge bar.
   await page.getByRole("button", { name: "Try again with all issues fixed" }).click();
@@ -175,6 +177,26 @@ test("/ctf says why the challenges exist, before the challenge list (plan 15)", 
   await expect(why.getByRole("paragraph")).toHaveText("These challenges help people who are new to assistive technology learn how it works and how HTML affects it. They are not meant to simulate having a disability. People who use assistive technology know their tools well, so their experience is very different from trying one for the first time.");
   await expect(page.locator(".cp-why + #cp-challenges")).toBeVisible();
   expect(await widgetViolations(page, ".cp-why")).toEqual([]);
+});
+
+test("the Pope Tech call to action ends all five challenge pages, outside the university's content", async ({ page }) => {
+  for (const path of ["/ctf", "/admissions/request-info", "/admissions/apply", "/portal/registration", "/campus-map"]) {
+    await page.goto(path);
+    const cta = page.getByRole("region", { name: "Manual and automated testing work best together" });
+    await expect(cta.getByRole("heading", { level: 2 }), path).toBeVisible();
+    await expect(cta.getByText("Pope Tech brings both into one platform. Scan your website for accessibility issues, follow guided manual tests, and track your progress as you go."), path).toBeVisible();
+    const scan = cta.getByRole("link", { name: "Scan your website for free (opens in a new tab)", exact: true });
+    const demo = cta.getByRole("link", { name: "Schedule a demo (opens in a new tab)", exact: true });
+    await expect(scan).toHaveAttribute("href", "https://www.pope.tech/websites/free");
+    await expect(demo).toHaveAttribute("href", "https://www.pope.tech/demo");
+    if (path !== "/ctf") await expect(page.locator(".site .ptc"), `${path}: not inside the university's layout`).toHaveCount(0);
+    // Keyboard: Tab goes from one link to the next, with a visible focus ring.
+    await scan.focus();
+    await page.keyboard.press("Tab");
+    await expect(demo).toBeFocused();
+    expect(await demo.evaluate((el) => getComputedStyle(el).outlineStyle), path).toBe("solid");
+    expect(await widgetViolations(page, ".ptc"), path).toEqual([]);
+  }
 });
 
 // WAVE also reports hidden markup (closed <dialog>s included), which axe skips: with every fix on, the
