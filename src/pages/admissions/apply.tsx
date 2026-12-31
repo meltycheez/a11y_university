@@ -361,9 +361,9 @@ export default function ApplyPage() {
       ))}
       <div aria-hidden={fix("certify-hidden") ? undefined : "true"}>
         <label className="apply-check">
-          <input type="checkbox" id="certify" checked={data.certify === "yes"} onChange={(e) => setData({ certify: e.target.checked ? "yes" : "" })}
+          <input type="checkbox" id="certify" required={reqFixed} checked={data.certify === "yes"} onChange={(e) => setData({ certify: e.target.checked ? "yes" : "" })}
           aria-invalid={errFor("certify") && announce ? true : undefined} aria-describedby={errFor("certify") && announce ? "certify-error" : undefined} />
-          {" "}I certify that the information in this application is complete and accurate.
+          {" "}{labelText("I certify that the information in this application is complete and accurate.")}
         </label>
       </div>
       {errorMsg("certify")}
@@ -432,7 +432,7 @@ export default function ApplyPage() {
                 : <div ref={heading as React.RefObject<HTMLDivElement>} tabIndex={-1} className="apply-step-title"><b>Step {step + 1} of {STEPS.length}: {STEPS[step]}</b></div>}
               <p className="apply-autosave" aria-live={fix("live-spam") ? undefined : "assertive"}>{saved ? `Draft saved at ${saved}` : "Your draft saves automatically."}</p>
               {!reqFixed && <p className="apply-note">Required fields are in <span className="apply-req">red</span>.</p>}
-              {reqFixed && <p className="apply-note">All fields are required unless marked optional.</p>}
+              {reqFixed && <p className="apply-note">Required items are marked as required.</p>}
               <div ref={summary} tabIndex={announce ? -1 : undefined} role={announce ? "alert" : undefined} className="apply-summary">
                 {announce && errors.length > 0 && (
                   <>
